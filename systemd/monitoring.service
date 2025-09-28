@@ -1,0 +1,25 @@
+[Unit]
+Description=Process test monitoring service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/lib/monitoring/monitoring.sh
+Environment=CONFIG_FILE=/etc/monitoring/monitoring.conf
+
+# Security settings
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/log /var/run
+PrivateTmp=yes
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=monitoring
+
+[Install]
+WantedBy=multi-user.target
