@@ -23,8 +23,8 @@
 Для удобства написаны срипты install.sh и uninstall.sh
 
 ```bash
-git clone <repository-url>
-cd monitoring-system
+git clone https://github.com/someTrickyCase/linux-process-monitoring.git
+cd linux-process-monitoring
 chmod +x ./install.sh
 sudo ./install.sh
 ```
@@ -39,17 +39,17 @@ sudo monitoring-uninstall
 
 ## Расположение файлов в системе после установки
 
-- _Main script_: <span style='background-color: #222; padding: 2px 5px; border-radius: 3px;'>/usr/local/lib/monitoring/monitoring.sh</span>
-- _Uninstaller_: <span style='background-color: #222; padding: 2px 5px; border-radius: 3px;'>/usr/local/lib/monitoring/uninstall.sh</span>
-- _Configuration_: <span style='background-color: #222; padding: 2px 5px; border-radius: 3px;'>/etc/monitoring/monitoring.conf</span>
-- _Service unit_: <span style='background-color: #222; padding: 2px 5px; border-radius: 3px;'>/etc/systemd/system/monitoring.service</span>
-- _Timer unit_: <span style='background-color: #222; padding: 2px 5px; border-radius: 3px;'>/etc/systemd/system/monitoring.timer</span>
-- _Monitoring state_: <span style='background-color: #222; padding: 2px 5px; border-radius: 3px;'>/var/run/monitoring.state</span>
-- _Monitoring logs file_: <span style='background-color: #222; padding: 2px 5px; border-radius: 3px;'>/var/log/monitoring.log</span>
+- _Main script_: `/usr/local/lib/monitoring/monitoring.sh`
+- _Uninstaller_: `/usr/local/lib/monitoring/uninstall.sh`
+- _Configuration_: `/etc/monitoring/monitoring.conf`
+- _Service unit_: `/etc/systemd/system/monitoring.service`
+- _Timer unit_: `/etc/systemd/system/monitoring.time`
+- _Monitoring state_: `/var/run/monitoring.state`
+- _Monitoring logs file_: `/var/log/monitoring.log`
 
 ## Конфигурационнный файл
 
-Редактируйте, если необходимо (после установки) <span style='background-color: #222; padding: 2px 5px; border-radius: 3px;'>/etc/monitoring/monitoring.conf</span> для кастомизации
+Редактируйте, если необходимо (после установки) `/etc/monitoring/monitoring.conf` для кастомизации
 
 - **PROCESS_NAME**: Имя целевого процесса
 - **MONITORING_URL**: URL сервиса для мониторинга
@@ -74,8 +74,8 @@ cat /proc/sys/kernel/pid_max
 
 При этом существует не нулевая вероятность присвоения перезапущенному процессу того же PID, что был до перезапуска. Примерная оценка для max_pid=32768 (для 32-разрядных систем) и 1500 активных процессов:
 
-<span style='background-color: #222; padding: 2px 5px; border-radius: 3px;'>
+`
 P(вероятность повтора) ≈ 1 / (32768 - 1500) ≈ 1/31268 ≈ 0.000032 (0.0032%)
-</span>
+`
 
 Поэтому скрипт _monitoring.sh_ для определения факта перезапуска процесса использует не только сравнение PID, но и времени запуска процесса, а так же uptime процесса.
